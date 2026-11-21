@@ -291,7 +291,7 @@ img {
 }
 
 .hero::after {
-  background: rgba(227, 213, 202, .86);
+  background: rgba(227, 213, 202, .72);
 }
 
 .hero-content {
@@ -729,7 +729,6 @@ h1 span {
 .info-card,
 .direction-card,
 .advantage-card,
-.organization-role,
 .faq-list details {
   transition: transform .24s ease, box-shadow .24s ease;
 }
@@ -740,8 +739,6 @@ h1 span {
 .direction-card:focus-within,
 .advantage-card:hover,
 .advantage-card:focus-within,
-.organization-role:hover,
-.organization-role:focus-within,
 .faq-list details:hover,
 .faq-list details:focus-within {
   transform: translateY(-5px);
@@ -828,18 +825,77 @@ h1 span {
   font-size: .88rem;
 }
 
-.organization-grid {
+.organization-chart {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.organization-connectors {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.organization-connectors path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.organization-owner {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 100%);
+  margin: 0 auto 40px;
+}
+
+.organization-owner::after {
+  display: none;
+  position: absolute;
+  bottom: -43px;
+  left: 50%;
+  height: 43px;
+  border-left: 2px solid var(--ink);
+  content: "";
+}
+
+.organization-staff-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  padding-top: 40px;
+}
+
+.organization-staff-grid::before {
+  display: none;
 }
 
 .organization-role {
+  position: relative;
+  z-index: 1;
   padding: 18px;
-  border: 1px solid var(--powder-petal);
+  border: 1px solid var(--ink);
   border-radius: 12px;
   background: var(--powder-petal);
   text-align: center;
+}
+
+.organization-staff-grid .organization-role::before {
+  display: none;
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  height: 40px;
+  border-left: 2px solid var(--ink);
+  content: "";
 }
 
 .organization-role strong {
@@ -848,9 +904,24 @@ h1 span {
   color: var(--ink);
 }
 
-.organization-role span {
+.organization-owner p {
+  margin: 0;
   color: var(--muted);
   font-size: .87rem;
+  line-height: 1.6;
+}
+
+.organization-role ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.organization-role li + li {
+  margin-top: 4px;
 }
 
 .faq-list {
@@ -916,6 +987,45 @@ h1 span {
   margin: 13px 0 0;
   color: var(--muted);
   font-size: .82rem;
+}
+
+.map-location {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.map-location-controls {
+  display: inline-flex;
+  justify-self: start;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(81, 68, 63, .25);
+  border-radius: 999px;
+  background: var(--almond-silk);
+}
+
+.map-location-button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-location-button.is-active {
+  background: var(--ink);
+  color: var(--almond-silk);
+}
+
+.map-location-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .map-frame {
@@ -1056,8 +1166,29 @@ main > section:nth-of-type(even) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .organization-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .organization-staff-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .organization-staff-grid::before {
+    display: none;
+  }
+
+  .organization-connectors {
+    display: none;
+  }
+
+  .organization-owner::after {
+    display: block;
+    bottom: -42px;
+    height: 42px;
+  }
+
+  .organization-staff-grid .organization-role::before {
+    display: block;
+    top: -40px;
+    height: 40px;
   }
 
   .welcome-image {
@@ -1180,7 +1311,7 @@ main > section:nth-of-type(even) {
 
   .story-grid,
   .advantage-list,
-  .organization-grid,
+  .organization-staff-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }
