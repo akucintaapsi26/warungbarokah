@@ -4,6 +4,9 @@
   --powder-petal: #e3d5ca;
   --ink: #51443f;
   --muted: #51443f;
+  --heading-color: #684832;
+  --footer-background: #5a3e32;
+  --footer-color: #f5eee7;
   --section-background: var(--powder-petal);
   --shadow: 0 14px 36px rgba(0, 0, 0, .08);
 }
@@ -331,6 +334,12 @@ h2,
   font-family: inherit;
 }
 
+h1,
+h2,
+h3 {
+  color: var(--heading-color);
+}
+
 h1 {
   max-width: 690px;
   margin-bottom: 20px;
@@ -340,7 +349,7 @@ h1 {
 }
 
 h1 span {
-  color: var(--ink);
+  color: var(--heading-color);
 }
 
 .hero-content > p:not(.eyebrow) {
@@ -380,7 +389,7 @@ h1 span {
 
 .section-heading h2 {
   margin-bottom: 12px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: clamp(2rem, 4vw, 2.85rem);
   line-height: 1.18;
 }
@@ -494,7 +503,7 @@ h1 span {
 
 .welcome-copy h2 {
   margin-bottom: 18px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: clamp(2rem, 4vw, 2.9rem);
   line-height: 1.2;
 }
@@ -576,7 +585,7 @@ h1 span {
 
 .product-category-title h3 {
   margin: 0;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: clamp(1.25rem, 3vw, 1.65rem);
 }
 
@@ -624,7 +633,7 @@ h1 span {
 .product-card h3 {
   margin: 0;
   padding: 12px 12px 13px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-family: inherit;
   font-size: .94rem;
 }
@@ -688,7 +697,7 @@ h1 span {
 
 .product-dialog-copy h2 {
   margin-bottom: 10px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: clamp(1.7rem, 4vw, 2.2rem);
 }
 
@@ -755,7 +764,7 @@ h1 span {
 
 .info-card h3 {
   margin-bottom: 8px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: 1.05rem;
 }
 
@@ -779,7 +788,7 @@ h1 span {
 
 .direction-card h3 {
   margin-bottom: 8px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: 1.08rem;
 }
 
@@ -815,7 +824,7 @@ h1 span {
 
 .advantage-card h3 {
   margin-bottom: 6px;
-  color: var(--ink);
+  color: var(--heading-color);
   font-size: 1rem;
 }
 
@@ -1050,8 +1059,8 @@ main > section:nth-of-type(even) {
 
 .site-footer {
   padding-block: 26px 14px;
-  background: var(--almond-silk);
-  color: var(--ink);
+  background: var(--footer-background);
+  color: var(--footer-color);
   font-size: .86rem;
 }
 
@@ -1064,7 +1073,7 @@ main > section:nth-of-type(even) {
 
 .footer-title {
   margin-bottom: 10px;
-  color: var(--ink);
+  color: var(--footer-color);
   font-size: 1.15rem;
 }
 
@@ -1074,12 +1083,12 @@ main > section:nth-of-type(even) {
 
 .footer-contact a,
 .footer-explore a {
-  color: var(--ink);
+  color: var(--footer-color);
 }
 
 .footer-explore h2 {
   margin-bottom: 10px;
-  color: var(--ink);
+  color: var(--footer-color);
   font-size: 1rem;
 }
 
@@ -1091,7 +1100,7 @@ main > section:nth-of-type(even) {
 
 .footer-explore-links a::before {
   padding-right: 7px;
-  color: var(--ink);
+  color: var(--footer-color);
   content: "›";
 }
 
